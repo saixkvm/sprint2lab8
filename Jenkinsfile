@@ -11,7 +11,7 @@ pipeline{
 		}
 		stage('Build') {
 			steps {
-				docker build -t team-skeleton:${BUILD_NUMBER} .
+				sh 'docker build -t team-skeleton:${BUILD_NUMBER} .'
 			}
 		}
 		stage('Test') {
