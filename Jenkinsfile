@@ -1,7 +1,7 @@
 pipeline{
 	agent any
 	tools {
-		maven 'Maven3'
+		maven 'maven'
 	}
 	stages {
 		stage('Checkout') {
@@ -11,7 +11,7 @@ pipeline{
 		}
 		stage('Build') {
 			steps {
-				docker build -t team-skeleton:${BUILD_NUMBER} .
+				sh 'docker build -t team-skeleton:${BUILD_NUMBER} .'
 			}
 		}
 		stage('Test') {
@@ -20,9 +20,10 @@ pipeline{
 			}
 			post {
 				always {
-					junit 'target/test-reports/*.xml'
+					junit 'target/surefire-reports/*.xml'
 				}
 			}
 		}
 	}
 		
+}
